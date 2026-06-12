@@ -15,6 +15,8 @@
   <p><small>This page is the showcase, the docs, and the test bed — all at once.</small></p>
 </header>
 
+<main>
+
 <hr>
 
 <h2>Philosophy</h2>
@@ -45,7 +47,7 @@
 <table>
   <caption>The token surface</caption>
   <thead>
-    <tr><th>Group</th><th>Tokens</th></tr>
+    <tr><th scope="col">Group</th><th scope="col">Tokens</th></tr>
   </thead>
   <tbody>
     <tr><td>Type</td><td><code>--silicate-font-sans</code>, <code>--silicate-font-mono</code>, <code>--silicate-font-size</code>, <code>--silicate-line-height</code>, <code>--silicate-measure</code></td></tr>
@@ -65,12 +67,14 @@
 
 <h2>Typography</h2>
 
-<h1>Heading 1 — display</h1>
-<h2>Heading 2 — section</h2>
-<h3>Heading 3 — subsection</h3>
-<h4>Heading 4</h4>
-<h5>Heading 5</h5>
-<h6>Heading 6</h6>
+<article aria-label="Heading specimen">
+  <h1>Heading 1 — display</h1>
+  <h2>Heading 2 — section</h2>
+  <h3>Heading 3 — subsection</h3>
+  <h4>Heading 4</h4>
+  <h5>Heading 5</h5>
+  <h6>Heading 6</h6>
+</article>
 
 <p>
   A paragraph of body copy. The default measure is <code>38rem</code> — about
@@ -80,6 +84,8 @@
   <em>emphasis</em>, <a href="#">a link</a>, <a href="https://example.com">a visited link if you've been there</a>,
   <code>inline code</code>, <mark>a highlight</mark>, <abbr title="HyperText Markup Language">HTML</abbr>,
   press <kbd>⌘</kbd>+<kbd>K</kbd>, and <small>some small print</small>.
+  Edits read as <del>struck</del> <ins>inserted</ins>, and scripts hold the
+  line: H<sub>2</sub>O, E = mc<sup>2</sup>.
 </p>
 
 <h2>Lists</h2>
@@ -129,7 +135,7 @@ greet("world");</code></pre>
 <table>
   <caption>Mineral hardness, Mohs scale</caption>
   <thead>
-    <tr><th>Mineral</th><th>Hardness</th><th>Composition</th></tr>
+    <tr><th scope="col">Mineral</th><th scope="col">Hardness</th><th scope="col">Composition</th></tr>
   </thead>
   <tbody>
     <tr><td>Talc</td><td>1</td><td>Mg₃Si₄O₁₀(OH)₂</td></tr>
@@ -140,41 +146,48 @@ greet("world");</code></pre>
 
 <h2>Media</h2>
 <figure>
-  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=900&q=70" alt="A close-up of quartz crystals, illustrating the silicate family.">
-  <figcaption>A figure with caption. Images stay within the measure.</figcaption>
+  <svg viewBox="0 0 360 160" role="img" aria-label="A stylized drawing of quartz crystals." style="display: block; background: var(--silicate-surface); border-radius: 4px;">
+    <g fill="none" stroke="var(--silicate-muted)" stroke-width="2" stroke-linejoin="round">
+      <path d="M120 140 L120 70 L145 35 L170 70 L170 140 Z"></path>
+      <path d="M145 35 L145 140" stroke-width="1"></path>
+      <path d="M175 140 L175 90 L193 62 L211 90 L211 140 Z"></path>
+      <path d="M193 62 L193 140" stroke-width="1"></path>
+      <path d="M216 140 L216 105 L228 86 L240 105 L240 140 Z"></path>
+    </g>
+    <line x1="80" y1="140" x2="280" y2="140" stroke="var(--silicate-fg)" stroke-width="2"></line>
+  </svg>
+  <figcaption>A figure with caption. Images, video, and inline SVG stay within the measure.</figcaption>
 </figure>
 
 <h2>Forms</h2>
-<form onsubmit="event.preventDefault()">
-  <fieldset>
-    <legend>Sign up</legend>
+<fieldset>
+  <legend>Sign up</legend>
 
-    <label for="name">Name</label>
-    <input id="name" type="text" placeholder="Ada Lovelace">
+  <label for="name">Name</label>
+  <input id="name" type="text" placeholder="Ada Lovelace">
 
-    <label for="email">Email</label>
-    <input id="email" type="email" placeholder="ada@example.com" required>
+  <label for="email">Email</label>
+  <input id="email" type="email" placeholder="ada@example.com" required>
 
-    <label for="role">Role</label>
-    <select id="role">
-      <option>Designer</option>
-      <option>Engineer</option>
-      <option>Both, somehow</option>
-    </select>
+  <label for="role">Role</label>
+  <select id="role">
+    <option>Designer</option>
+    <option>Engineer</option>
+    <option>Both, somehow</option>
+  </select>
 
-    <label for="bio">Bio</label>
-    <textarea id="bio" placeholder="Tell us, briefly."></textarea>
+  <label for="bio">Bio</label>
+  <textarea id="bio" placeholder="Tell us, briefly."></textarea>
 
-    <label><input type="checkbox"> Subscribe to occasional updates</label>
-    <label><input type="radio" name="plan"> Free</label>
-    <label><input type="radio" name="plan"> Paid</label>
+  <label><input type="checkbox"> Subscribe to occasional updates</label>
+  <label><input type="radio" name="plan"> Free</label>
+  <label><input type="radio" name="plan"> Paid</label>
 
-    <p>
-      <button type="submit">Submit</button>
-      <button type="button" disabled>Disabled</button>
-    </p>
-  </fieldset>
-</form>
+  <p>
+    <button type="button">Submit</button>
+    <button type="button" disabled>Disabled</button>
+  </p>
+</fieldset>
 
 <h2>Disclosure</h2>
 <details>
@@ -186,6 +199,8 @@ greet("world");</code></pre>
 <p>A horizontal rule splits sections without shouting:</p>
 <hr>
 <p>That's the lot.</p>
+
+</main>
 
 <footer>
   <hr>

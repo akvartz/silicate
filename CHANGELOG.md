@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Fixed
+
+- **`pre code` font-size compounding.** Code inside `<pre>` matched both the
+  `code` and `pre` font-size rules and rendered at ~0.88em; it now inherits
+  the `pre` size.
+- **Non-text inputs.** `type="file"`, `type="range"`, and `type="color"`
+  no longer get the text-input border, padding, and background forced on
+  their native chrome.
+- **Disabled buttons.** Disabled styling now uses `:disabled` (so
+  `<fieldset disabled>` counts too) and covers `input[type="submit"|"button"|"reset"]`,
+  not just `<button>`.
+- **Button alignment.** `input[type="submit"]` no longer inherits the
+  text-input bottom margin, so it sits level with `<button>`.
+- **Print.** `<pre>` wraps instead of clipping at the page edge.
+- **Showcase practices what the docs preach.** `index.html` now uses
+  `<main>`, keeps its heading specimen inside an `<article>`, drops the
+  inline JavaScript, swaps the hotlinked photo for an inline SVG (works
+  offline), and adds `scope="col"` to table headers.
+
 ### Added
 
 - **Foundation.** Token-driven single-file stylesheet that styles raw HTML.
@@ -17,3 +36,12 @@
   - `README.md` — philosophy, principles, install, token surface.
   - `docs/elements.md` — per-element behavior reference.
   - `docs/cookbook.md` — recipes for common patterns without utility classes.
+- **More inline coverage.** `<del>`, `<ins>`, and `<sub>`/`<sup>` (scaled
+  without disturbing line rhythm).
+- **More media coverage.** `<audio>` fills its container; `<iframe>` capped
+  at 100% width.
+- **Form control accents.** `accent-color: var(--silicate-accent)` at
+  `:root` ties checkboxes, radios, ranges, and progress bars into the
+  palette; checkboxes and radios sized up to 1.125em for honest tap targets.
+- **Cookbook recipe** for horizontally scrolling wide tables.
+- **License.** MIT.

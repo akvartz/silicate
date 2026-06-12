@@ -122,6 +122,24 @@ Reserve a class for intent that markup can't carry. Don't add
 `.btn-large`, `.btn-rounded`, etc. — they're decoration without
 meaning.
 
+## Wide tables
+
+A table wider than the measure overflows the page. Wrap it and let it
+scroll instead:
+
+```css
+.table-scroll { overflow-x: auto; }
+```
+
+```html
+<div class="table-scroll">
+  <table>...</table>
+</div>
+```
+
+The class names intent — "this region scrolls" — which markup alone
+can't express.
+
 ## Print stylesheet additions
 
 silicate already ships a basic print block. Extend it for your project:

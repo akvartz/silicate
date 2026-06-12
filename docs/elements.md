@@ -51,6 +51,9 @@ Rules of thumb:
 | `<kbd>`       | Mono, surface background, slight bottom-edge weight.      |
 | `<code>`      | Inline mono with surface background.                      |
 | `<samp>`      | Same treatment as `<code>`.                               |
+| `<del>`       | Struck through, muted. For removed text.                  |
+| `<ins>`       | Underlined like a link offset. For inserted text.         |
+| `<sub>/<sup>` | Scaled to 0.75em without disturbing the line rhythm.      |
 
 Don't use `<b>` or `<i>` for emphasis — pick `<strong>` or `<em>` so the
 meaning carries.
@@ -91,17 +94,21 @@ silicate styles every common form control:
   free structure for assistive tech.
 - `<label>` is block-level and bold; pair every input with one.
 - `<input>`, `<select>`, `<textarea>` fill their container, take inherited
-  font, and share a focus ring.
+  font, and share a focus ring. File, range, and color inputs keep their
+  native chrome — no border or padding forced onto them.
 - `<button>` is filled (foreground on background). It's the only element
   in the system with a strong color block — use it sparingly.
+- Checkboxes, radios, ranges, and progress bars pick up
+  `--silicate-accent` via `accent-color`.
 
-For checkboxes and radios, wrap the label around the input so the click
-target stays generous.
+Checkboxes and radios are sized up to `1.125em`; wrap the label around
+the input so the click target stays generous.
 
 ## Media
 
 Images, video, and inline SVG are capped at 100% of their container with
-auto height. Wrap meaningful images in `<figure>` so captions ride along.
+auto height. `<audio>` fills its container; `<iframe>` is capped at 100%
+width. Wrap meaningful images in `<figure>` so captions ride along.
 Decorative images should set `alt=""` (silicate doesn't enforce it; you
 should).
 
