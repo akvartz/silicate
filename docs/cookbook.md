@@ -153,21 +153,35 @@ silicate already ships a basic print block. Extend it for your project:
 
 ## Brand retheme
 
-Change identity in five lines:
+Change identity in five lines. Colors are `light-dark()` pairs, so one
+declaration covers both modes:
 
 ```css
 :root {
   --silicate-font-sans: "Inter", system-ui, sans-serif;
-  --silicate-accent: #c2410c;
+  --silicate-accent: light-dark(#c2410c, #fb923c);
   --silicate-measure: 42rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root { --silicate-accent: #fb923c; }
 }
 ```
 
 That's the whole theming story.
+
+## Manual theme toggle
+
+silicate follows the OS by default. To let the user override it, flip
+`color-scheme` — every `light-dark()` token follows:
+
+```css
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+```
+
+```html
+<html data-theme="dark">
+```
+
+The couple of lines of JavaScript that set (and remember) the attribute
+are yours to write — behavior is your business.
 
 ## When to add a new class
 

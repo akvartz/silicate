@@ -75,6 +75,7 @@ metadata) — silicate makes `<dt>` bold and gives `<dd>` block flow.
 | `<figcaption>` | Muted, smaller, sits beneath the figure content.               |
 | `<hr>`         | Hairline using `--silicate-rule`. No fancy shapes.             |
 | `<details>`    | Bordered disclosure block. `<summary>` is the trigger.         |
+| `<dialog>`     | Bordered, padded, capped at the measure. Modal use gets a dimmed `::backdrop`. Opening it is your JavaScript, not ours. |
 
 ## Tables
 
@@ -100,6 +101,12 @@ silicate styles every common form control:
   in the system with a strong color block — use it sparingly.
 - Checkboxes, radios, ranges, and progress bars pick up
   `--silicate-accent` via `accent-color`.
+- `<progress>` and `<meter>` fill their container. `<optgroup>` labels
+  are bold and upright.
+- A field the user has touched and left invalid gets a
+  `--silicate-danger` border via `:user-invalid` — error styling with no
+  classes and no JavaScript. Validation logic stays in your markup
+  (`required`, `type`, `pattern`).
 
 Checkboxes and radios are sized up to `1.125em`; wrap the label around
 the input so the click target stays generous.
