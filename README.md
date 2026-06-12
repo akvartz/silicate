@@ -143,6 +143,7 @@ that will get you there honestly.
 silicate/
 ├── README.md         — you are here
 ├── CHANGELOG.md      — what's landed
+├── LICENSE           — MIT
 ├── silicate.css      — the design system, one file
 ├── index.html        — living showcase + style guide
 └── docs/
@@ -155,3 +156,7 @@ silicate/
 Foundation. Tokens, base elements, light/dark, print. Enough to build a
 real page today. More will land as we use it in anger. See the
 [CHANGELOG](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE).
