@@ -6,7 +6,12 @@
  *   https://motherfuckingwebsite.com/
  *   http://bettermotherfuckingwebsite.com/
  *   https://thebestmotherfucking.website/
+ *
+ * Everything lives in the `silicate` cascade layer. Unlayered project
+ * CSS always wins — override anything without specificity fights.
  */
+
+@layer silicate {
 
 :root {
   color-scheme: light dark;
@@ -30,28 +35,21 @@
   --silicate-space-6: 2.25rem;
   --silicate-space-7: 3.5rem;
 
-  /* Color — light */
-  --silicate-fg: #1a1a1a;
-  --silicate-bg: #fafaf7;
-  --silicate-muted: #666;
-  --silicate-rule: #ddd;
-  --silicate-accent: #0a66c2;
-  --silicate-accent-visited: #6b3fa0;
-  --silicate-surface: #f0f0eb;
-  --silicate-selection: #ffec99;
-}
+  /* Shape */
+  --silicate-radius: 4px;
+  --silicate-focus-width: 2px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --silicate-fg: #e8e8e6;
-    --silicate-bg: #111;
-    --silicate-muted: #999;
-    --silicate-rule: #333;
-    --silicate-accent: #6cb6ff;
-    --silicate-accent-visited: #c9a3ff;
-    --silicate-surface: #1c1c1c;
-    --silicate-selection: #5a4d1f;
-  }
+  /* Color — light-dark() pairs; `color-scheme` picks the side.
+     Force a side by setting `color-scheme: light` or `dark` on any scope. */
+  --silicate-fg: light-dark(#1a1a1a, #e8e8e6);
+  --silicate-bg: light-dark(#fafaf7, #111);
+  --silicate-muted: light-dark(#666, #999);
+  --silicate-rule: light-dark(#ddd, #333);
+  --silicate-accent: light-dark(#0a66c2, #6cb6ff);
+  --silicate-accent-visited: light-dark(#6b3fa0, #c9a3ff);
+  --silicate-surface: light-dark(#f0f0eb, #1c1c1c);
+  --silicate-selection: light-dark(#ffec99, #5a4d1f);
+  --silicate-danger: light-dark(#b3261e, #ff8a80);
 }
 
 /* Reset (the bare minimum) */
@@ -62,6 +60,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+:target { scroll-margin-block-start: var(--silicate-space-5); }
+
 body {
   margin: 0 auto;
   padding: var(--silicate-space-6) var(--silicate-space-4);
@@ -71,7 +75,7 @@ body {
   line-height: var(--silicate-line-height);
   color: var(--silicate-fg);
   background: var(--silicate-bg);
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 ::selection { background: var(--silicate-selection); color: var(--silicate-fg); }
@@ -81,6 +85,7 @@ h1, h2, h3, h4, h5, h6 {
   margin: var(--silicate-space-6) 0 var(--silicate-space-3);
   line-height: 1.25;
   font-weight: 600;
+  text-wrap: balance;
 }
 h1 { font-size: 2rem; }
 h2 { font-size: 1.5rem; }
@@ -93,7 +98,8 @@ h6 { font-size: 1rem; color: var(--silicate-muted); font-weight: 400; }
 p, ul, ol, dl, pre, blockquote, table, hr, fieldset {
   margin: 0 0 var(--silicate-space-4);
 }
-ul, ol { padding-left: var(--silicate-space-5); }
+p { text-wrap: pretty; }
+ul, ol { padding-inline-start: var(--silicate-space-5); }
 li + li, li > ul, li > ol { margin-top: var(--silicate-space-2); }
 dt { font-weight: 600; }
 dd { margin: 0 0 var(--silicate-space-3); }
@@ -106,7 +112,10 @@ a {
 }
 a:visited { color: var(--silicate-accent-visited); }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--silicate-accent); outline-offset: 2px; }
+a:focus-visible {
+  outline: var(--silicate-focus-width) solid var(--silicate-accent);
+  outline-offset: 2px;
+}
 
 /* Inline */
 strong, b { font-weight: 600; }
@@ -126,7 +135,7 @@ kbd {
   background: var(--silicate-surface);
   border: 1px solid var(--silicate-rule);
   border-bottom-width: 2px;
-  border-radius: 3px;
+  border-radius: var(--silicate-radius);
 }
 
 /* Code */
@@ -137,12 +146,12 @@ code, samp, pre {
 code, samp {
   background: var(--silicate-surface);
   padding: 0.1em 0.35em;
-  border-radius: 3px;
+  border-radius: var(--silicate-radius);
 }
 pre {
   padding: var(--silicate-space-4);
   background: var(--silicate-surface);
-  border-radius: 4px;
+  border-radius: var(--silicate-radius);
   overflow-x: auto;
   line-height: 1.45;
 }
@@ -150,9 +159,8 @@ pre code, pre samp { background: none; padding: 0; font-size: inherit; }
 
 /* Quote */
 blockquote {
-  margin-left: 0;
   padding: var(--silicate-space-2) var(--silicate-space-4);
-  border-left: 3px solid var(--silicate-rule);
+  border-inline-start: 3px solid var(--silicate-rule);
   color: var(--silicate-muted);
 }
 blockquote > :last-child { margin-bottom: 0; }
@@ -177,13 +185,13 @@ figcaption {
 /* Tables */
 table { width: 100%; border-collapse: collapse; }
 caption {
-  text-align: left;
+  text-align: start;
   font-style: italic;
   color: var(--silicate-muted);
   padding-bottom: var(--silicate-space-2);
 }
 th, td {
-  text-align: left;
+  text-align: start;
   padding: var(--silicate-space-2) var(--silicate-space-3);
   border-bottom: 1px solid var(--silicate-rule);
 }
@@ -193,7 +201,7 @@ th { font-weight: 600; }
 fieldset {
   padding: var(--silicate-space-4);
   border: 1px solid var(--silicate-rule);
-  border-radius: 4px;
+  border-radius: var(--silicate-radius);
 }
 legend { padding: 0 var(--silicate-space-2); font-weight: 600; }
 label { display: block; margin-bottom: var(--silicate-space-1); font-weight: 600; }
@@ -206,14 +214,15 @@ input, select, textarea {
   margin-bottom: var(--silicate-space-3);
   background: var(--silicate-bg);
   border: 1px solid var(--silicate-rule);
-  border-radius: 4px;
+  border-radius: var(--silicate-radius);
 }
 textarea { min-height: 6rem; resize: vertical; }
+optgroup { font-style: normal; font-weight: 600; }
 input[type="checkbox"], input[type="radio"] {
   width: 1.125em;
   height: 1.125em;
   padding: 0;
-  margin-right: var(--silicate-space-2);
+  margin-inline-end: var(--silicate-space-2);
   margin-bottom: 0;
   vertical-align: middle;
 }
@@ -223,11 +232,10 @@ input[type="file"], input[type="range"], input[type="color"] {
   background: none;
 }
 input[type="color"] { width: auto; height: 2rem; }
+progress, meter { width: 100%; }
 
-input:focus-visible, select:focus-visible,
-textarea:focus-visible, button:focus-visible {
-  outline: 2px solid var(--silicate-accent);
-  outline-offset: 1px;
+input:user-invalid, select:user-invalid, textarea:user-invalid {
+  border-color: var(--silicate-danger);
 }
 
 button, input[type="submit"], input[type="button"], input[type="reset"] {
@@ -238,7 +246,7 @@ button, input[type="submit"], input[type="button"], input[type="reset"] {
   background: var(--silicate-fg);
   color: var(--silicate-bg);
   border: 1px solid var(--silicate-fg);
-  border-radius: 4px;
+  border-radius: var(--silicate-radius);
   cursor: pointer;
 }
 button:hover, input[type="submit"]:hover,
@@ -253,11 +261,29 @@ input[type="button"]:disabled, input[type="reset"]:disabled {
 details {
   padding: var(--silicate-space-3) var(--silicate-space-4);
   border: 1px solid var(--silicate-rule);
-  border-radius: 4px;
+  border-radius: var(--silicate-radius);
   margin-bottom: var(--silicate-space-4);
 }
-details[open] summary { margin-bottom: var(--silicate-space-3); }
 summary { font-weight: 600; cursor: pointer; }
+:where(details[open]) summary { margin-bottom: var(--silicate-space-3); }
+
+/* Focus (links carry their own ring above) */
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, summary:focus-visible {
+  outline: var(--silicate-focus-width) solid var(--silicate-accent);
+  outline-offset: 1px;
+}
+
+/* Dialog */
+dialog {
+  padding: var(--silicate-space-5);
+  color: var(--silicate-fg);
+  background: var(--silicate-bg);
+  border: 1px solid var(--silicate-rule);
+  border-radius: var(--silicate-radius);
+  max-width: min(var(--silicate-measure), calc(100% - var(--silicate-space-6)));
+}
+dialog::backdrop { background: rgb(17 17 17 / 50%); }
 
 /* Print */
 @media print {
@@ -266,3 +292,5 @@ summary { font-weight: 600; cursor: pointer; }
   pre, code, kbd { background: #f4f4f4; }
   pre { white-space: pre-wrap; }
 }
+
+} /* @layer silicate */

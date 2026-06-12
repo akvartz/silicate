@@ -52,9 +52,17 @@
   <tbody>
     <tr><td>Type</td><td><code>--silicate-font-sans</code>, <code>--silicate-font-mono</code>, <code>--silicate-font-size</code>, <code>--silicate-line-height</code>, <code>--silicate-measure</code></td></tr>
     <tr><td>Space</td><td><code>--silicate-space-1</code> through <code>--silicate-space-7</code></td></tr>
-    <tr><td>Color</td><td><code>--silicate-fg</code>, <code>--silicate-bg</code>, <code>--silicate-muted</code>, <code>--silicate-rule</code>, <code>--silicate-accent</code>, <code>--silicate-accent-visited</code>, <code>--silicate-surface</code>, <code>--silicate-selection</code></td></tr>
+    <tr><td>Shape</td><td><code>--silicate-radius</code>, <code>--silicate-focus-width</code></td></tr>
+    <tr><td>Color</td><td><code>--silicate-fg</code>, <code>--silicate-bg</code>, <code>--silicate-muted</code>, <code>--silicate-rule</code>, <code>--silicate-accent</code>, <code>--silicate-accent-visited</code>, <code>--silicate-surface</code>, <code>--silicate-selection</code>, <code>--silicate-danger</code></td></tr>
   </tbody>
 </table>
+<p>
+  Colors are defined once as <code>light-dark()</code> pairs and follow
+  <code>prefers-color-scheme</code>. To force a side — say, for a theme
+  toggle — set <code>color-scheme: light</code> or <code>dark</code> on
+  any scope. The whole system also lives in the <code>silicate</code>
+  cascade layer, so your unlayered CSS always wins.
+</p>
 
 <h3>Retheming example</h3>
 <pre><code>:root {
@@ -146,7 +154,8 @@ greet("world");</code></pre>
 
 <h2>Media</h2>
 <figure>
-  <svg viewBox="0 0 360 160" role="img" aria-label="A stylized drawing of quartz crystals." style="display: block; background: var(--silicate-surface); border-radius: 4px;">
+  <svg viewBox="0 0 360 160" width="360" height="160" role="img" aria-label="A stylized drawing of quartz crystals.">
+    <rect width="360" height="160" rx="4" fill="var(--silicate-surface)"></rect>
     <g fill="none" stroke="var(--silicate-muted)" stroke-width="2" stroke-linejoin="round">
       <path d="M120 140 L120 70 L145 35 L170 70 L170 140 Z"></path>
       <path d="M145 35 L145 140" stroke-width="1"></path>
@@ -171,9 +180,13 @@ greet("world");</code></pre>
 
   <label for="role">Role</label>
   <select id="role">
-    <option>Designer</option>
-    <option>Engineer</option>
-    <option>Both, somehow</option>
+    <optgroup label="Makers">
+      <option>Designer</option>
+      <option>Engineer</option>
+    </optgroup>
+    <optgroup label="Hybrids">
+      <option>Both, somehow</option>
+    </optgroup>
   </select>
 
   <label for="bio">Bio</label>
@@ -189,11 +202,30 @@ greet("world");</code></pre>
   </p>
 </fieldset>
 
+<p>
+  Leave a required field invalid after touching it and the border turns
+  <code>--silicate-danger</code> — no classes, no JavaScript, just
+  <code>:user-invalid</code>.
+</p>
+
+<h3>Status</h3>
+<label for="upload">Upload — <code>progress</code></label>
+<progress id="upload" max="100" value="70">70%</progress>
+<label for="hardness">Hardness — <code>meter</code></label>
+<meter id="hardness" min="0" max="10" value="7">7 of 10</meter>
+
 <h2>Disclosure</h2>
 <details>
   <summary>What's in a silicate?</summary>
   <p>Silicates are minerals built from silicon-oxygen tetrahedra. They form the bulk of Earth's crust. Quartz is one. Mica is another.</p>
 </details>
+
+<h2>Dialog</h2>
+<p>Styled and ready for <code>showModal()</code> — the behavior is yours to wire up. Shown here inline with the <code>open</code> attribute:</p>
+<dialog open>
+  <p>A <code>&lt;dialog&gt;</code>. Modal use gets a dimmed <code>::backdrop</code> for free.</p>
+  <p><button type="button">Close</button></p>
+</dialog>
 
 <h2>Rules</h2>
 <p>A horizontal rule splits sections without shouting:</p>
