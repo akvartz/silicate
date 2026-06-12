@@ -1,6 +1,39 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — 2026-06-12
+
+First cut. Everything below.
+
+### Changed
+
+- **Cascade layer.** The whole system now lives in `@layer silicate`, so
+  unlayered project CSS always wins — no specificity fights.
+- **`light-dark()` colors.** Every color token is a single `light-dark()`
+  pair instead of duplicated light/dark blocks. Manual theme toggles are
+  now one line: set `color-scheme` on any scope.
+- **Logical properties.** `padding-inline-start`, `border-inline-start`,
+  `margin-inline-end`, `text-align: start` — blockquotes, lists, tables,
+  and form controls now flow correctly in RTL scripts.
+- **Shape tokens.** Border radius (`--silicate-radius`) and focus ring
+  width (`--silicate-focus-width`) are tokens, not magic numbers. Inline
+  code and `<kbd>` corners went from 3px to the shared 4px.
+- Headings get `text-wrap: balance`; paragraphs get `text-wrap: pretty`.
+- Smooth scrolling for users who haven't asked for reduced motion, and
+  `scroll-margin` on `:target` so anchor jumps don't pin content to the
+  top edge.
+
+### Added (post-foundation)
+
+- **`<dialog>`** styling with a dimmed `::backdrop` for modal use.
+- **`<progress>` / `<meter>`** fill their container; **`<optgroup>`**
+  labels are bold and upright.
+- **Classless form validation.** `:user-invalid` fields get a
+  `--silicate-danger` border — no classes, no JS.
+- **`--silicate-danger`** color token.
+- **Focus ring for `<summary>`** matching the rest of the system.
+- **npm package** (`silicate-css`) and a GitHub Pages deploy of the
+  showcase.
+- **CI.** stylelint + html-validate on every push and pull request.
 
 ### Fixed
 
@@ -21,7 +54,7 @@
   inline JavaScript, swaps the hotlinked photo for an inline SVG (works
   offline), and adds `scope="col"` to table headers.
 
-### Added
+### Added (foundation)
 
 - **Foundation.** Token-driven single-file stylesheet that styles raw HTML.
 - **Tokens.** Type, space, and color scales as `--silicate-*` custom

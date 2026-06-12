@@ -41,8 +41,16 @@ HTML element you'll actually use.
 
 ## Use it
 
+Copy `silicate.css` into your project, or install it:
+
+```sh
+npm install silicate-css
+```
+
 ```html
 <link rel="stylesheet" href="silicate.css">
+<!-- or, from a CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/silicate-css@0.1.0/silicate.css">
 ```
 
 That's the whole API. Now write HTML.
@@ -86,7 +94,16 @@ A geometric scale (~1.5×) from `--silicate-space-1` (0.25rem) to
 `--silicate-space-7` (3.5rem). Use `4` for default block flow, `5`/`6`
 for section breathing room.
 
+### Shape
+
+| Token                       | Default | Purpose                          |
+| --------------------------- | ------- | -------------------------------- |
+| `--silicate-radius`         | `4px`   | Corners: code, inputs, buttons   |
+| `--silicate-focus-width`    | `2px`   | Focus ring thickness             |
+
 ### Color
+
+Each color is a single `light-dark()` pair; `color-scheme` picks the side.
 
 | Token                            | Light       | Dark       | Purpose                       |
 | -------------------------------- | ----------- | ---------- | ----------------------------- |
@@ -94,25 +111,41 @@ for section breathing room.
 | `--silicate-bg`                  | `#fafaf7`   | `#111`     | Page background               |
 | `--silicate-muted`               | `#666`      | `#999`     | De-emphasized text            |
 | `--silicate-rule`                | `#ddd`      | `#333`     | Borders, hairlines            |
-| `--silicate-accent`              | `#0a66c2`   | `#6cb6ff`  | Links, focus rings            |
+| `--silicate-accent`              | `#0a66c2`   | `#6cb6ff`  | Links, focus rings, controls  |
 | `--silicate-accent-visited`      | `#6b3fa0`   | `#c9a3ff`  | Visited links                 |
 | `--silicate-surface`             | `#f0f0eb`   | `#1c1c1c`  | Code blocks, kbd backgrounds  |
 | `--silicate-selection`           | `#ffec99`   | `#5a4d1f`  | Text selection, marks         |
+| `--silicate-danger`              | `#b3261e`   | `#ff8a80`  | Invalid form fields           |
 
 ## Retheming
 
-Override tokens at `:root` (or any scope). No build, no plugin.
+Override tokens at `:root` (or any scope). No build, no plugin. The whole
+system lives in the `silicate` cascade layer, so your unlayered CSS wins
+every specificity fight by default.
 
 ```css
 :root {
   --silicate-measure: 42rem;
-  --silicate-accent: #c2410c;
+  --silicate-accent: light-dark(#c2410c, #fb923c);
   --silicate-font-sans: "Inter", system-ui, sans-serif;
 }
 ```
 
 Want a brand palette? Set `--silicate-fg`, `--silicate-bg`, and
-`--silicate-accent` in both light and dark blocks. That's it.
+`--silicate-accent` as `light-dark()` pairs. That's it.
+
+## Dark mode and theme toggles
+
+silicate follows `prefers-color-scheme` out of the box. To offer a manual
+toggle, flip `color-scheme` — every token follows:
+
+```css
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+```
+
+The two-line script that sets `data-theme` is yours to write — behavior
+is your business (principle 8).
 
 ## Element coverage
 
@@ -136,6 +169,22 @@ silicate is a foundation. Build on top of it; don't fight it. When you do
 need a real-world layout (nav, two columns, callouts), see
 [`docs/cookbook.md`](docs/cookbook.md) for the smallest amount of code
 that will get you there honestly.
+
+## Where silicate sits
+
+Classless CSS is a healthy niche — water.css, simple.css, pico, sakura,
+mvp.css all live here. silicate's bets, relative to the neighbors:
+
+- **A namespaced token system** (`--silicate-*`) as the explicit, documented
+  API — not just "some variables you can poke at."
+- **A cascade layer**, so overriding never means out-specificity-ing the
+  framework.
+- **Print as a first-class medium**, not an afterthought.
+- **Docs that teach the philosophy** — the elements reference and cookbook
+  are half the product. When you need a layout, we show you the honest
+  five lines rather than shipping a grid system.
+- **Deliberately small surface.** No components, no JS, no themes-as-a-package.
+  If you outgrow it, it gets out of your way instead of fighting you.
 
 ## Project layout
 

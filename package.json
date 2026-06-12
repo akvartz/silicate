@@ -1,0 +1,37 @@
+{
+  "name": "silicate-css",
+  "version": "0.1.0",
+  "description": "A minimalist design system. One stylesheet. No classes. No build step. Style raw HTML.",
+  "style": "silicate.css",
+  "main": "silicate.css",
+  "files": [
+    "silicate.css"
+  ],
+  "scripts": {
+    "test": "stylelint silicate.css && html-validate index.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akvartz/silicate.git"
+  },
+  "keywords": [
+    "css",
+    "classless",
+    "design-system",
+    "minimal",
+    "stylesheet",
+    "dark-mode",
+    "no-class"
+  ],
+  "author": "Alexander Kvartz",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/akvartz/silicate/issues"
+  },
+  "homepage": "https://github.com/akvartz/silicate#readme",
+  "devDependencies": {
+    "html-validate": "^9.5.0",
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^38.0.0"
+  }
+}
